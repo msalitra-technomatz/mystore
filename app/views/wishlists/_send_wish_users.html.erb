@@ -1,0 +1,27 @@
+
+
+
+
+
+
+
+
+<div id="my-popup-container">
+  <div  id="popup_root" data-popup-target="rootPopup" class="my-popup" >
+    <div class="my-popup-background"></div>
+    <div data-popup-target="popupContent" class="my-popup-content">
+      <button data-action="click->popup#closePopup">X</button>
+      
+      <%= turbo_frame_tag "friend_lists" do  %>
+      <% end %>
+       <%= button_to "Send To Users", send_to_users_path,
+        method: :post,
+        class: "mt-8 inline-block px-4 py-2 bg-blue-600 text-white rounded", 
+        form: { 
+          data: { 
+            action: "submit->selection#getUsersIds"
+          } 
+        }
+      %>
+  </div>
+</div>

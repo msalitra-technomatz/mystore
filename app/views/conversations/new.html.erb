@@ -1,0 +1,23 @@
+
+
+
+
+
+
+
+
+
+
+
+
+<% content_for :title, "New conversation" %>
+
+<h1>New conversation</h1>
+
+<%= render "form", conversation: @conversation %>
+
+<br>
+
+<div>
+  <%= link_to "Back to conversations", conversations_path %>
+</div>

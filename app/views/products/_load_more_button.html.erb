@@ -1,0 +1,31 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<% if next_page %>
+  <%= button_to products_path, 
+      method: :get, 
+      params: { page: next_page, query: query },
+      form: { data: { turbo_stream: true }, 
+      class: "px-6 py-2 bg-blue-600 text-white rounded"} do %>
+    Load More
+  <% end %>
+<% end %>
+

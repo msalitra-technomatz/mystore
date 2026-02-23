@@ -1,0 +1,46 @@
+
+
+
+
+
+
+
+
+
+
+<div class="filters-container">
+  <%= form_with url: products_path, method: :get, 
+      data: { 
+        turbo_stream: true, 
+        controller: "search",
+        turbo_frame: "products_list" ,
+        action: "input->search#toApplyFilter" 
+      } do |f| %>
+
+    <div class="slidecontainer mb-4">
+      <label for="myRange" class="block font-medium">Max Price: 
+        <span id="priceValue">$5000</span>
+      </label>
+      <%= f.range_field :max_price, min: 0, max: 10000, value: 5000, 
+          class: "slider w-full", id: "myRange",
+          oninput: "document.getElementById('priceValue').innerText = '$' + this.value" %>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label class="flex items-center gap-2">
+        <%= f.check_box :"maximum price" %> By Maximum
+      </label>
+      <label class="flex items-center gap-2">
+        <%= f.check_box :"minimum price" %> By Minimum
+      </label>
+      <label class="flex items-center gap-2">
+        <%= f.check_box :latest %> Latest
+      </label>
+      <label class="flex items-center gap-2">
+        <%= f.check_box :trends %> New Trends
+      </label>
+    </div>
+
+    <%= f.submit "Apply Filter", class: "mt-4 px-6 py-2 bg-blue-600 text-white rounded cursor-pointer" %>
+  <% end %>
+</div>

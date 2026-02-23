@@ -1,0 +1,21 @@
+
+
+
+
+
+
+
+<h1>Product Recommendation for you</h1>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" >
+     <% if product.product_image.attached? %>
+        <div class="h-48 overflow-hidden bg-gray-100">
+          <%= image_tag product.product_image, 
+              class: "w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" %>
+        </div>
+      <% end %>
+
+      <div class="p-4">
+        <h2 class="text-xl font-semibold group-hover:text-blue-600"><%= product.name %></h2>
+        <p class="text-gray-600 mt-2 text-sm line-clamp-2"><%= product.discription %></p>
+      </div>
+     

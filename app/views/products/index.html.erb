@@ -1,0 +1,59 @@
+
+
+
+
+
+
+
+
+
+
+
+<div class="search">
+  <%= form_with url: products_path, method: :get,
+    data: { 
+        controller: "search",
+        searchDelayValue: 300,
+        turbo_stream: true
+    }, local: true do  |form| %>
+
+    <%= label_tag :query, "Search for product:" %>
+    <%= text_field_tag :query, params[:query],
+      placeholder: "search for product ",
+      action: "submit->search#toApplyFilter" 
+    %>
+  <% end %>
+  
+  <%# <div id="apply_product_filter" class="mt-10 text-center"> %>
+    <%# <%= render "product_filter"%> 
+  <%# </div> %>
+
+
+  
+  <%= turbo_stream_from "recommended_products_list" %>
+  <div id="recommended_product" style="" class="transition-all duration-1000 ease-in-out p-2 rounded-xl">
+  </div>
+
+
+  
+
+  <div class="container mx-auto px-4 py-8">
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <%= turbo_frame_tag "products_list" do %>
+        <%= render  "product", locals: { products: @products } %>
+      <% end %>
+    </div>
+  </div>
+  
+   <%= turbo_frame_tag "load_more_container" do %>
+    <div id="load_more_container" class="mt-10 text-center">
+      <%= render "load_more_button", next_page: @next_page, query: @query %>
+    </div>
+  <% end %>
+  
+
+</div>
+
+<%= link_to "New product", new_product_path, class: "mt-8 inline-block px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700" %>

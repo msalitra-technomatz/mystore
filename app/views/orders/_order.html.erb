@@ -1,0 +1,31 @@
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="auto_loader">
+  <div id="products" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <% products = order.products.limit(5) %>
+    <% products.each do |product| %>
+      <div>
+        <%= link_to product_path(product), 
+            class: "group block bg-white border border-gray-200 rounded-lg overflow-hidden shadow hover:shadow-lg transition-shadow duration-200" do %>
+          
+            <%= render "product/product", product: product %>
+       
+        <% end %>
+      </div>
+      <%= button_to "load more", order, method: :load_more_itmes, class: "mt-8 inline-block px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700" %>
+
+      <span> load more</span>
+    <% end %>
+  </div>
+</div>
+

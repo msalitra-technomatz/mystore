@@ -1,0 +1,37 @@
+
+
+
+
+
+
+
+
+<style>
+  .msg-user-<%= @user.id %> {
+    justify-content: flex-end;
+  }
+
+  .msg-user-<%= @user.id %> .msg-bubble {
+    background-color: #2563eb;
+    color: white;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0.5rem;
+  }
+</style>
+
+
+<%= turbo_stream_from conversation %>
+
+<div class="flex flex-col h-screen">
+  <div id="messages_list" 
+       data-controller="scroll" 
+       class="flex-1 overflow-y-auto p-4 flex flex-col">
+    <div class="mt-auto"></div>
+      <%= render messages if conversation %>
+  </div>
+
+  <div class=" bg-white p-4 sticky bottom-0">
+    <%= render "messages/form", message: message, conversation: conversation %>
+  </div>
+</div>
+

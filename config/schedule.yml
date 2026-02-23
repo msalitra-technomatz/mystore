@@ -1,0 +1,5 @@
+# config/schedule.yml
+search_indexing:
+  cron: "*/15 * * * * *" 
+  class: "SearchJob"
+  queue: "default"

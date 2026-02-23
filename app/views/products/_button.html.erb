@@ -1,0 +1,38 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div id="<%= dom_id product %>" class="mt-4 block">
+  <% item = @user&.wishlist&.wishlist_items&.find_by(product: product) %>
+  <%= turbo_frame_tag "wishlist_button_#{product.id}" do %>
+    <% if item %>
+      <%= button_to wishlist_item_path(id: item.id), 
+          method: :delete,
+          form_class: "w-full", 
+          class: "flex items-center justify-center px-4 py-2 bg-red-50 text-red-600 border border-red-100 rounded-lg hover:bg-red-100 hover:border-red-200 transition-all duration-200 text-sm font-semibold shadow-sm group" do %>
+        <span class="mr-2 transform group-hover:scale-110 transition-transform">❤️</span> 
+        Remove from Wishlist
+      <% end %>
+    <% else %>
+      <%= button_to wishlist_items_path(product_id: product.id), 
+          method: :post,
+          form_class: "w-full",
+          class: "flex items-center justify-center px-4 py-2 bg-white text-gray-700 border border-gray-200 rounded-lg hover:bg-gray-50 hover:border-gray-300 transition-all duration-200 text-sm font-semibold shadow-sm group" do %>
+        <span class="mr-2 opacity-60 group-hover:opacity-100 transform group-hover:scale-110 transition-all">🤍</span> 
+        Add to Wishlist
+      <% end %>
+    <% end %>
+  <% end %>
+</div>

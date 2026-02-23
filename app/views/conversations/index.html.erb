@@ -1,0 +1,33 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<%= turbo_frame_tag "conversation" do %> 
+  <div id="show_conversation">
+    <% @user_list&.each do |friend| %>
+      <%= button_to "#{friend.full_name}", conversations_path(receiver_id: friend.id),
+          method: :post,
+          class: "bg-green-600 text-white px-4 py-2 rounded cursor-pointer", 
+          form: { 
+            data: { 
+              turbo_stream: true
+            } 
+          } %>
+    <% end %>
+  </div>
+<%  end %>
+

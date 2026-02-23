@@ -1,0 +1,35 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<% @friend_list&.each do |friend| %>
+  <div>
+  <%= button_to friend.full_name, messages_path,
+      method: :post,
+      class: "bg-green-600 text-white px-4 py-2 rounded cursor-pointer", 
+      form: { 
+        data: { 
+          turbo_frame: "messages",
+        } 
+      } %>
+    </div>
+    
+<% end %>
+
+
+
+<%= turbo_frame_tag "messages" do %>
+    <%= render  "messages/message", locals: { message: message } %>
+<% end %>

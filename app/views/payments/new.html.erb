@@ -1,0 +1,35 @@
+
+
+
+
+
+
+
+
+<div class="payment-section">
+  <h3>Payment Method</h3>
+  
+  <div class="method-selection">
+    <label>
+      <%= f.radio_button :payment_method, 'COD', data: { action: "change->payment-visibility#toggle" } %> 
+      Cash on Delivery
+    </label>
+    
+    <label>
+      <%= f.radio_button :payment_method, 'Online', data: { action: "change->payment-visibility#toggle" } %> 
+      Online Payment
+    </label>
+  </div>
+
+  <div data-payment-visibility-target="stripeBox" style="display: none;">
+    <p>You have selected Online Payment. Proceeding will trigger Stripe.</p>
+    <div id="stripe-config" 
+       src="https://checkout.stripe.com/checkout.js"
+        data-key="" 
+       data-amount="500" 
+       data-name="My Store"
+      data-description="Order Payment">
+    </div>
+  </div>
+</div>
+

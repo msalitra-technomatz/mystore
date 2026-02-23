@@ -1,0 +1,48 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6", data-controller="duration"    
+  data-duration-conversion-id-value="<%= @conversion&.id %>">
+     <% if @product.product_image.attached? %>
+        <div class="h-48 overflow-hidden bg-gray-100">
+          <%= image_tag @product.product_image, 
+              class: "w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" %>
+        </div>
+      <% end %>
+
+      <div class="p-4">
+        <h2 class="text-xl font-semibold group-hover:text-blue-600"><%= @product.name %></h2>
+        <p class="text-gray-600 mt-2 text-sm line-clamp-2"><%= @product.discription %></p>
+      </div>
+     
+
+  
+  
+    <%= link_to "Buy Now", new_order_path(@product), class: "mt-8 inline-block px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700" %>
+
+
+    <%= render "button", product: @product %>
+     <div style=" display: flex; gap: 5px;">
+  
+      <%= link_to "Back", products_path, class: "mt-8 inline-block px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"%>
+      <% if authenticated? %>
+        <%= link_to "Edit", edit_product_path(@product), class: "mt-8 inline-block px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700" %>
+        <%= button_to "Delete", @product, method: :delete, data: { turbo_confirm: "Are you sure?" }, class: "mt-8 inline-block px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700" %>
+      <% end %>
+    </div>
+  
+
+</div>
+

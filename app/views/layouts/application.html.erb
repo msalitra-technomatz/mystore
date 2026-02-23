@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Store" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Store">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <script src="https://checkout.stripe.com/checkout.js" data-turbo-track="reload"></script>
+    <%= favicon_link_tag "favicon.ico" %>
+
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%# <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+
+  </head>
+  <body>
+      <nav class="navbar border-t bg-white p-4 sticky top-0">
+        <div style="display: flex; gap: 5px;">
+      
+          <%= link_to "Home", root_path,  class: "mt-8 inline-block px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700" %>
+          <%= button_to "Log out", session_path,  class: "mt-8 inline-block px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700",method: :delete if authenticated? %>
+
+          
+          <% if authenticated? %>
+            <%= link_to "My Wishlist", wishlist_path, class: "mt-8 inline-block px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700" %>
+
+            <%= link_to "My Recommendation", recommended_products_products_path , class: "mt-8 inline-block px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700" %>
+
+            <%= link_to "Chat", conversations_path, class: "mt-8 inline-block px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700" %>
+
+          <% else %>
+            <%= link_to "Login", new_session_path, class: "mt-8 inline-block px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700" %>
+          <% end %>
+        </div>
+      </nav>
+
+      <main>
+        <%= yield %>
+      </main>
+    </body>
+</html>
+
+

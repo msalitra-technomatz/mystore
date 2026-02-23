@@ -1,0 +1,44 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h1 class="text-3xl font-bold mb-6">Products</h1>
+
+<div id="orders" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  <% @orders.each do |order| %>
+    <div>
+      <%= link_to order_path(order), 
+          class: "group block bg-white border border-gray-200 rounded-lg overflow-hidden shadow hover:shadow-lg transition-shadow duration-200" do %>
+
+          <%= render "order", order: order %>     
+      <% end %>
+  </div>
+  <% end %>
+</div>
+

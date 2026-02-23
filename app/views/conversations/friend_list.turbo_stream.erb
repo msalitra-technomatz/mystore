@@ -1,0 +1,30 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<%= turbo_stream.update "friend_lists" do %>
+  <% @user_list.each do |friend| %>
+    <div class="flex items-center gap-2 p-2">
+      <%= check_box_tag "user_ids[]", friend.id, false, 
+           data: { selection_target: "userCheckbox" } %>
+      <%= friend.full_name %>
+    </div>
+  <% end %>
+<% end %>
+

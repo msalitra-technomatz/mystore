@@ -1,0 +1,34 @@
+
+
+
+
+
+
+
+
+  <%= turbo_frame_tag "new_order" do %>
+  <div class="checkout-container" data-controller="payment-visibility">
+    <h2>Order Summary</h2>
+    <%= form_with model: @order, url: orders_path,  data: { 
+      controller: "payment-visibility", 
+      action: "submit->payment-visibility#submit",
+      turbo_frame: "_top" 
+    } do |f| %>
+    
+
+      <% @products.each do |product| %>
+        <p><%= product.name %> - <%= number_to_currency(product.price) %></p>
+        <%= hidden_field_tag "order[product_ids][]", product.id %>
+      <% end %>
+      
+      <%= render template: "payments/new", locals: { f: f, products: @products } %>
+
+      <div class="actions">
+        <%= f.submit "Place Order", class: "buy-button" %>
+      </div>
+    <% end %>
+  </div>
+<% end %>
+
+
+      

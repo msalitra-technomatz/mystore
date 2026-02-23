@@ -1,0 +1,118 @@
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<%= turbo_frame_tag "wishlist" do %>
+
+
+<div id="flash_messages"></div>
+  <div data-controller="selection"> 
+      <div class="product-list">
+        <% @products.each do |product| %>
+          <div class="product-item">
+            <% if product.product_image.attached? %>
+              <div class="h-48 overflow-hidden bg-gray-100">
+                <%= image_tag product.product_image, 
+                    class: "w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" %>
+              </div>
+            <% end %>
+
+            <div class="p-4">
+              <h2 class="text-xl font-semibold group-hover:text-blue-600"><%= product.name %></h2>
+              <p class="text-gray-600 mt-2 text-sm line-clamp-2"><%= product.discription %></p>
+            </div>
+           
+
+
+            <%= check_box_tag "product_ids[]", product.id, false, 
+                data: { 
+                  selection_target: "checkbox", 
+                  action: "change->selection#toggle" 
+                } 
+            %>
+            <%= render "products/button", product: product %>
+          </div>
+        <% end %>
+      </div>
+
+      
+    <%= button_to "Buy Selected", new_order_path,
+      method: :get,
+      class: "bg-green-600 text-white px-4 py-2 rounded cursor-pointer", 
+      form: { 
+        class: "hidden", 
+        data: { 
+          turbo_frame: "_top",
+          selection_target: "submitBtn", 
+          action: "submit->selection#getProductsIds" 
+        } 
+      } %>
+
+
+
+
+
+    <%= button_to "Buy All", new_order_path(product_ids: @products.ids),  method: :get,
+    class: "mt-8 inline-block px-4 py-2 bg-blue-600 text-white rounded",
+    params: { product_ids: @products.ids },  
+    form: { data: { turbo_frame: "_top", selection_target: "buyAllLink" } } %>
+
+
+
+    <div data-controller="popup">
+     <%= button_to "send wish products", friend_list_path,
+      method: :get,
+      class: "bg-green-600 text-white px-4 py-2 rounded cursor-pointer", 
+      form: { 
+        class: "hidden", 
+        data: { 
+          turbo_frame: "_top",
+          turbo_stream: true ,
+          selection_target: "sendWishBtn", 
+          action: "click->popup#openPopup" 
+        } 
+      } %>
+
+
+
+    
+
+
+    <%= render "send_wish_users", user_list: @user_list %>
+  </div>
+
+  </div>
+
+
+<% end %>
